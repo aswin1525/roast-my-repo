@@ -20,10 +20,12 @@ zero-rizz commit messages, committed `.env` files. Then it tells you how to fix 
 ## ⚡ Try it in 10 seconds
 
 ```bash
-pip install git+https://github.com/aswin1525/roast-my-repo
+python -m pip install git+https://github.com/aswin1525/roast-my-repo
 cd your-project
 roast
 ```
+
+> 🪟 **Windows:** if `roast` isn't recognized, run `python -m roast_my_repo` instead.
 
 Works on git repos (it reads the history too), folders inside a repo, and plain folders.
 Needs Python 3.10+ and git.
