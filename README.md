@@ -60,26 +60,6 @@ roast [folder]          roast a folder (default: the current one)
 
 </details>
 
-## 🔥 The roasts
-
-| | Roast | Fires when… |
-|---|---|---|
-| 📝 | TODO hoarder | 10+ TODO / FIXME / HACK comments |
-| 🐘 | Main character file | a code file over 1,000 lines |
-| 😴 | Zero-rizz commit messages | lots of `wip`, `fix`, `update`, `.` |
-| 🦉 | 3 AM goblin mode | lots of commits between midnight and 5 AM |
-| 📄 | Missing README | no README, or a tiny one |
-| 🧪 | No tests, just vibes | 5+ code files and zero tests |
-| 🙈 | Secrets alert | a `.env` or key file is committed, or not ignored |
-| 🚮 | Committed junk | `node_modules`, `__pycache__`, `.DS_Store` in git |
-| 🔧 | Fix addict | 30%+ of commits are fixes |
-| 🐇 | Folder side quest | files 9+ folders deep |
-| 💣 | Mega commit | one commit that changed 1,500+ lines |
-| 😱 | No git, no backup | the folder isn't in git at all |
-
-You see the 8 hottest (`--all` shows the rest). The **roast score** from 0 to 10 counts all of them,
-from *Ate, no crumbs 💅* to *Absolutely cooked 💀*.
-
 ## 🔒 Roasts code, not people
 
 - Never reads or shows author names.
