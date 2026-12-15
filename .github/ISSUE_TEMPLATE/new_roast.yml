@@ -1,0 +1,44 @@
+name: 🔥 New roast idea
+description: Suggest something roast-my-repo should roast
+title: "New roast: "
+labels: ["new roast"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Remember the one rule: **we roast code, never people.**
+  - type: input
+    id: name
+    attributes:
+      label: Roast name
+      placeholder: Console.log enjoyer
+    validations:
+      required: true
+  - type: textarea
+    id: trigger
+    attributes:
+      label: When should it fire?
+      description: What would it look for in a project?
+      placeholder: More than 20 console.log calls in JavaScript files.
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: Example burns
+      description: A mild, medium and extra-hot line, if you have them. Gen Z voice welcome.
+      placeholder: |
+        mild: 25 console.logs left behind. Quick cleanup?
+        medium: 25 console.logs. Debugging on pure vibes, I see.
+        extra-hot: 25 console.logs. Your browser console is a group chat now.
+  - type: input
+    id: tip
+    attributes:
+      label: Fix tip (one short line, 50 characters max)
+      placeholder: Delete them or use a real logger.
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Want to build it?
+      options:
+        - label: I'd like to open a pull request for this myself

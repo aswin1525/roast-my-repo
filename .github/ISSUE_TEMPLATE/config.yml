@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Share your roast or ask a question
+    url: https://github.com/aswin1525/roast-my-repo/discussions
+    about: Post your roast screenshot, ask for help, or just say hi.

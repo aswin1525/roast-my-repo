@@ -1,0 +1,43 @@
+name: 🐛 Bug report
+description: Something crashed, or a roast fired when it shouldn't have
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command you ran
+      placeholder: roast . --spice extra-hot
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: Paste it here. Please remove anything private first.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version (from `roast --version`)
+      placeholder: roast 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Windows, macOS, Linux, Other]
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version (from `python --version`)
+      placeholder: Python 3.13.1

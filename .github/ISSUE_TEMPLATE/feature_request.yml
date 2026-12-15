@@ -1,0 +1,21 @@
+name: 💡 Feature request
+description: An idea that isn't a new roast (an option, an export format, a theme...)
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      placeholder: A --theme option so I can pick colours.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Want to build it?
+      options:
+        - label: I'd like to open a pull request for this myself
