@@ -1,5 +1,7 @@
 import json
+import re
 
+import pytest
 from helpers import fake_repo
 
 from roast_my_repo.cli import main
@@ -129,3 +131,31 @@ def test_bad_input_exits_with_code_2(tmp_path, capsys):
 def test_lists_rules(capsys):
     assert main(["--list-rules"]) == 0
     assert "todo_hoarder" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "theme, accent", [("neon", "#ff2255"), ("pastel", "#fda4af"), ("mono", None)]
+)
+def test_report_themes(git_repo, tmp_path, capsys, monkeypatch, theme, accent):
+    path = str(messy_repo(git_repo).root)
+    target = tmp_path / "report.html"
+    monkeypatch.setenv("FORCE_COLOR", "1")
+    monkeypatch.setenv("TERM", "xterm-256color")
+    monkeypatch.delenv("NO_COLOR", raising=False)
+    assert main([path, "--theme", theme, "--save", str(target)]) == 0
+    output = capsys.readouterr().out
+    assert "Roast score" in output
+    html = target.read_text(encoding="utf-8")
+    assert "TODO hoarder" in html
+    if accent:
+        assert accent in html
+    else:
+        # Bold and dim are fine, but even the saved file path should be uncoloured.
+        assert not re.search(r"\x1b\[(?:[0-9]+;)*(?:3[0-8]|9[0-7])(?:;|m)", output)
+        for color in re.findall(r"color: #([0-9a-f]{6})", html):
+            assert color[:2] == color[2:4] == color[4:]
+
+
+def test_theme_does_not_change_json(git_repo, capsys):
+    path = str(messy_repo(git_repo).root)
+    assert run_json(capsys, path, "--theme", "neon") == run_json(capsys, path)

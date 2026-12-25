@@ -10,12 +10,38 @@ from rich.console import Console, Group
 from rich.panel import Panel
 from rich.rule import Rule as Divider
 from rich.text import Text
+from rich.theme import Theme
 
 from roast_my_repo import PROJECT_URL, __version__
 from roast_my_repo.report import MAX_SHOWN, Report
 
 HEAT = {1: "yellow", 2: "dark_orange", 3: "red"}
 FLAMES = 5
+
+
+# Override only the report's existing Rich styles. Leaving the theme unset
+# preserves the original terminal colours and recorded export styles.
+def _palette(title: str, mild: str, medium: str, hot: str, tip: str, info: str) -> Theme:
+    return Theme(
+        {
+            "bold magenta": f"bold {title}",
+            "bold yellow": f"bold {mild}",
+            "bold dark_orange": f"bold {medium}",
+            "bold red": f"bold {hot}",
+            "bold cyan": f"bold {info}",
+            "yellow": mild,
+            "red": hot,
+            "green": tip,
+            "cyan": info,
+        }
+    )
+
+
+THEMES = {
+    "neon": _palette("#ff44ff", "#ffff00", "#ff8800", "#ff2255", "#39ff14", "#00ffff"),
+    "pastel": _palette("#d8b4fe", "#fef08a", "#fdbaaa", "#fda4af", "#a7f3d0", "#bae6fd"),
+    "mono": _palette("", "", "", "", "", ""),
+}
 
 
 def flame_meter(score: float) -> str:
