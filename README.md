@@ -52,6 +52,7 @@ Post it with **#roastmyrepo**. You can also save `.html` or `.txt`.
 ```text
 roast [folder]          roast a folder (default: the current one)
   -s, --spice LEVEL     mild | medium | extra-hot
+  --theme THEME         neon | pastel | mono (no colours). Omit for the original colours.
   --save FILE           also save the roast as .svg, .html or .txt
   --all                 show every roast, not just the 8 hottest
   -r, --rule ID         run only this roast (repeat for more)

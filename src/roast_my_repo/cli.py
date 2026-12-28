@@ -9,7 +9,7 @@ from rich.console import Console
 from rich.table import Table
 
 from roast_my_repo import __version__
-from roast_my_repo.render import render, save, to_json
+from roast_my_repo.render import THEMES, render, save, to_json
 from roast_my_repo.report import MAX_SHOWN, roast
 from roast_my_repo.rule import SPICE_LEVELS, all_rules
 from roast_my_repo.scan import DEFAULT_MAX_COMMITS, ScanError, scan
@@ -23,6 +23,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("path", nargs="?", default=".", help="folder to roast (default: here)")
     parser.add_argument(
         "-s", "--spice", choices=SPICE_LEVELS, default="medium", help="how hard to roast"
+    )
+    parser.add_argument(
+        "--theme", choices=THEMES, help="colour palette for the terminal and saved reports"
     )
     parser.add_argument(
         "--save", metavar="FILE", help="also save the roast as .svg, .html or .txt to share"
@@ -55,8 +58,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     _make_output_safe()
-    console = Console(record=bool(args.save))
-    errors = Console(stderr=True)
+    theme = THEMES.get(args.theme)
+    no_color = True if args.theme == "mono" else None
+    console = Console(record=bool(args.save), theme=theme, no_color=no_color)
+    errors = Console(stderr=True, theme=theme, no_color=no_color)
 
     rules = all_rules()
     if args.list_rules:
